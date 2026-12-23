@@ -19,53 +19,22 @@ def in_bounds(x,y,n,m):
         return True
     return False
 
-# def maze_generation(maze):
-#     stack.append((0,0))
-#     visited = set()
-#     visited.add((0,0))
-#     while len(stack) > 0:
-#         curr_cell = stack.pop()
-#         if (len(stack) > 0):
-#             # selected_neighbor = random.randrange(0,len(stack)-1)
-#             # maze[stack[selected_neighbor][0],stack[selected_neighbor][1]] = 0
-#             maze[curr_cell[0]][curr_cell[1]] = 0
-#         # print(maze)
-#         if (in_bounds(curr_cell[0]+1,curr_cell[1],maze) and (curr_cell[0]+1,curr_cell[1]) not in visited):
-#             stack.append((curr_cell[0]+1,curr_cell[1]))
-#             visited.add((curr_cell[0]+1,curr_cell[1]))
-#         if (in_bounds(curr_cell[0]-1,curr_cell[1],maze) and (curr_cell[0]-1,curr_cell[1]) not in visited):
-#             stack.append((curr_cell[0]-1,curr_cell[1]))
-#             visited.add((curr_cell[0]-1,curr_cell[1]))
-#         if (in_bounds(curr_cell[0],curr_cell[1]+1,maze) and (curr_cell[0],curr_cell[1]+1) not in visited):
-#             stack.append((curr_cell[0],curr_cell[1]+1))
-#             visited.add((curr_cell[0],curr_cell[1]+1))
-#         if (in_bounds(curr_cell[0],curr_cell[1]-1,maze) and (curr_cell[0]+1,curr_cell[1]-1) not in visited):
-#             stack.append((curr_cell[0],curr_cell[1]-1))
-#             visited.add((curr_cell[0],curr_cell[1]-1))
-#         # if (maze[curr_cell[0]],maze[curr_cell[1]] == 1):
-#         #     selected_neighbor = random.randrange(0,len(stack)-1)
-#         #     maze[stack[selected_neighbor][0],stack[selected_neighbor][1]] = 0
-#         print(maze)
-
-
-# print(maze_generation(test_maze))
-
 import random
 
 def maze_generator(sizex,sizey):
     Walls=[[[1,1,1,1] for a in range(sizex)] for b in range(sizey)]
-    # Walls[0][0][0] = "0"
     x=0
     y=0
-    visitsum=0
+    # visitsum=0
     currentnode=[x,y]
     # visited=[[0 for a in range(sizex)] for b in range(sizey)]
     visited = set()
     visited.add((x,y))
     # visited[x][y]=1
-    visitn=[[x,y]]
-    n=0
-    while visitsum != (sizex*sizey):#check to see if finished
+    stack=[[x,y]]
+    # n=0
+    # while visitsum != (sizex*sizey):#check to see if finished
+    while len(stack) > 0:
         options=[0,0,0,0]
 
         if (in_bounds(x-1,y,sizex,sizey) and (x-1,y) not in visited):
@@ -78,13 +47,11 @@ def maze_generator(sizex,sizey):
                 options[3] = 1
         
         if options==[0,0,0,0]:
-            # print(len(visited))
-            # print(visitn)
-            # print(visitn)
-            currentnode=visitn[n-1]
+            # currentnode=stack[n-1]
+            currentnode = stack.pop()
             x=currentnode[0]
             y=currentnode[1]
-            n-=1
+            # n-=1
             #moves back to previous square/node
         else:
             nodefound=False
@@ -92,23 +59,24 @@ def maze_generator(sizex,sizey):
                 randomint=random.randint(0,3)
                 if options[randomint]==1:
                     if randomint==0:
-                        oppisitenode=[currentnode[0]-1,currentnode[1]]#moves into cell on the left
-                        Walls[currentnode[0]][currentnode[1]][0]=0#removing wall left
+                        oppisitenode=[currentnode[0]-1,currentnode[1]]
+                        Walls[currentnode[0]][currentnode[1]][0]=0
                         Walls[oppisitenode[0]][oppisitenode[1]][2]=0
                     elif randomint==1:
-                        oppisitenode=[currentnode[0],currentnode[1]+1]#moves into cell above
-                        Walls[currentnode[0]][currentnode[1]][1]=0#removing wall above
+                        oppisitenode=[currentnode[0],currentnode[1]+1]
+                        Walls[currentnode[0]][currentnode[1]][1]=0
                         Walls[oppisitenode[0]][oppisitenode[1]][3]=0
                     elif randomint==2:
-                        oppisitenode=[currentnode[0]+1,currentnode[1]]#moves into cell on the right
-                        Walls[currentnode[0]][currentnode[1]][2]=0#removing wall right
+                        oppisitenode=[currentnode[0]+1,currentnode[1]]
+                        Walls[currentnode[0]][currentnode[1]][2]=0
                         Walls[oppisitenode[0]][oppisitenode[1]][0]=0
                     else:
-                        oppisitenode=[currentnode[0],currentnode[1]-1]#moves into cell below
-                        Walls[currentnode[0]][currentnode[1]][3]=0#removing wall below
+                        oppisitenode=[currentnode[0],currentnode[1]-1]
+                        Walls[currentnode[0]][currentnode[1]][3]=0
                         Walls[oppisitenode[0]][oppisitenode[1]][1]=0
-                    n+=1
-                    visitn.insert(n,oppisitenode)
+                    # n+=1
+                    # stack.insert(n,oppisitenode)
+                    stack.append(oppisitenode)
                     currentnode=oppisitenode
                     # visited[currentnode[1]][currentnode[0]]=1
                     visited.add((currentnode[0],currentnode[1]))
@@ -116,7 +84,7 @@ def maze_generator(sizex,sizey):
                     y=currentnode[1]
                     nodefound=True
         # print(len(visited))
-        visitsum=len(visited)
+        # visitsum=len(visited)
         
     return(Walls)
 
