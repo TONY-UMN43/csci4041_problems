@@ -8,7 +8,7 @@ def bfs_maze(maze):
     # visited_tracker = []
     visit_track = {(0,0):""}
     queue.append((0,0))
-    visited.add((0,0))
+    # visited.add((0,0))
     short_path = []
     while (len(queue) > 0):
         cords = queue.pop(0)
@@ -23,29 +23,31 @@ def bfs_maze(maze):
                 i = visit_track[i]
             return short_path
 
-        if (in_bounds(cords[0]-1,cords[1],len(maze),len(maze[0])) and maze[cords[0]][cords[1]][0] == 0 and (cords[0]-1,cords[1]) not in visited):
+        # if (in_bounds(cords[0]-1,cords[1],len(maze),len(maze[0])) and maze[cords[0]][cords[1]][0] == 0 and (cords[0]-1,cords[1]) not in visited):
+        if (in_bounds(cords[0]-1,cords[1],len(maze),len(maze[0])) and maze[cords[0]][cords[1]][0] == 0 and (cords[0]-1,cords[1]) not in visit_track):
+
                 # if (in_bounds(cords[0]-1,cords[1],len(maze),len(maze[0]))):
                     queue.append((cords[0]-1,cords[1]))
-                    visited.add((cords[0]-1,cords[1]))
+                    # visited.add((cords[0]-1,cords[1]))
                     visit_track[(cords[0]-1,cords[1])] = (cords[0],cords[1])
                     
-        if (in_bounds(cords[0],cords[1]+1,len(maze),len(maze[0])) and maze[cords[0]][cords[1]][1] == 0 and (cords[0],cords[1]+1) not in visited):
+        if (in_bounds(cords[0],cords[1]+1,len(maze),len(maze[0])) and maze[cords[0]][cords[1]][1] == 0 and (cords[0],cords[1]+1) not in visit_track):
                 # if (in_bounds(cords[0],cords[1]+1,len(maze),len(maze[0]))):
                     queue.append((cords[0],cords[1]+1))
-                    visited.add((cords[0],cords[1]+1))
+                    # visited.add((cords[0],cords[1]+1))
                     # visited_tracker.append(((cords[0],cords[1]+1),(cords[0],cords[1])))
                     visit_track[(cords[0],cords[1]+1)] = (cords[0],cords[1])
-        if (in_bounds(cords[0]+1,cords[1],len(maze),len(maze[0])) and maze[cords[0]][cords[1]][2] == 0 and (cords[0]+1,cords[1]) not in visited):
+        if (in_bounds(cords[0]+1,cords[1],len(maze),len(maze[0])) and maze[cords[0]][cords[1]][2] == 0 and (cords[0]+1,cords[1]) not in visit_track):
                 # if (in_bounds(cords[0]+1,cords[1],len(maze),len(maze[0]))):
                     queue.append((cords[0]+1,cords[1]))
-                    visited.add((cords[0]+1,cords[1]))
+                    # visited.add((cords[0]+1,cords[1]))
                     # visited_tracker.append(((cords[0]+1,cords[1]),(cords[0],cords[1])))
                     visit_track[(cords[0]+1,cords[1])] = (cords[0],cords[1])
 
                 # maze[cords[0]+1][cords[1]][wall] = "\033[32m" +"3" + "\033[0m"
-        if (in_bounds(cords[0],cords[1]-1,len(maze),len(maze[0])) and maze[cords[0]][cords[1]][3] == 0 and (cords[0],cords[1]-1) not in visited):
+        if (in_bounds(cords[0],cords[1]-1,len(maze),len(maze[0])) and maze[cords[0]][cords[1]][3] == 0 and (cords[0],cords[1]-1) not in visit_track):
                     queue.append((cords[0],cords[1]-1))
-                    visited.add((cords[0],cords[1]-1))
+                    # visited.add((cords[0],cords[1]-1))
                     # visited_tracker.append(((cords[0],cords[1]-1),(cords[0],cords[1])))
                     visit_track[(cords[0],cords[1]-1)] = (cords[0],cords[1])
 
@@ -70,6 +72,6 @@ def printed_maze(visited_list,maze):
     print(line)
 
 
-new_maze = maze_generator(20,20)
+new_maze = maze_generator(15)
 bfs_path = (bfs_maze(new_maze))
 printed_maze(bfs_path,new_maze)

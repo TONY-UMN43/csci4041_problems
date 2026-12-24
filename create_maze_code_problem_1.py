@@ -21,29 +21,29 @@ def in_bounds(x,y,n,m):
 
 import random
 
-def maze_generator(sizex,sizey):
-    Walls=[[[1,1,1,1] for a in range(sizex)] for b in range(sizey)]
+def maze_generator(n):
+    Walls=[[[1,1,1,1] for a in range(n)] for b in range(n)]
     x=0
     y=0
     # visitsum=0
     currentnode=[x,y]
-    # visited=[[0 for a in range(sizex)] for b in range(sizey)]
+    # visited=[[0 for a in range(n)] for b in range(n)]
     visited = set()
     visited.add((x,y))
     # visited[x][y]=1
     stack=[[x,y]]
     # n=0
-    # while visitsum != (sizex*sizey):#check to see if finished
+    # while visitsum != (n*n):#check to see if finished
     while len(stack) > 0:
         options=[0,0,0,0]
 
-        if (in_bounds(x-1,y,sizex,sizey) and (x-1,y) not in visited):
+        if (in_bounds(x-1,y,n,n) and (x-1,y) not in visited):
                 options[0] = 1
-        if (in_bounds(x,y+1,sizex,sizey) and (x,y+1) not in visited):
+        if (in_bounds(x,y+1,n,n) and (x,y+1) not in visited):
                 options[1] = 1
-        if (in_bounds(x+1,y,sizex,sizey) and (x+1,y) not in visited):
+        if (in_bounds(x+1,y,n,n) and (x+1,y) not in visited):
                 options[2] = 1
-        if (in_bounds(x,y-1,sizex,sizey) and (x,y-1) not in visited):
+        if (in_bounds(x,y-1,n,n) and (x,y-1) not in visited):
                 options[3] = 1
         
         if options==[0,0,0,0]:
@@ -96,7 +96,7 @@ def maze_generator(sizex,sizey):
 # 1st dimension: which column
 # 2nd dimension: which row
 # 3rd dimension: which wall
-new_maze = maze_generator(20,20)
+new_maze = maze_generator(20)
 # print("\033[0;37;94m Normal text\n")x
 # print('re')
 
